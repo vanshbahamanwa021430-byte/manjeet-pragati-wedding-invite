@@ -1032,7 +1032,6 @@
       <nav class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wide text-[#4e2a2d]">
         <a href="#story" class="nav-link hover:text-[#6f1226] transition">Blessings</a>
         <a href="#ceremonies" class="nav-link hover:text-[#6f1226] transition">Ceremonies</a>
-        <a href="#gallery" class="nav-link hover:text-[#6f1226] transition">Gallery</a>
         <a href="#venues" class="nav-link hover:text-[#6f1226] transition">Venues</a>
         <a href="#wishes" class="nav-link hover:text-[#6f1226] transition">Wishes</a>
       </nav>
@@ -1182,22 +1181,6 @@
       <span class="text-[#8e1c32] text-sm">❖</span>
       <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#b8872f]"></span>
     </div>
-
-    <!-- Gilded 3D Coverflow Gallery + Keyboard Lightbox -->
-    <section id="gallery" class="reveal-section py-14 px-4 max-w-5xl mx-auto">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.3em] text-[#8a5d14] font-semibold">Tap Any Frame to Enlarge</p>
-          <h3 class="font-royal text-3xl sm:text-4xl royal-heading mt-1">Gilded Palace Gallery</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="gal-prev" aria-label="Previous gallery frame" class="w-10 h-10 rounded-full day-card day-border hover:bg-amber-100 text-[#6f1226] transition">←</button>
-          <button id="gal-next" aria-label="Next gallery frame" class="w-10 h-10 rounded-full day-card day-border hover:bg-amber-100 text-[#6f1226] transition">→</button>
-        </div>
-      </div>
-      <div id="gallery-grid" class="gallery-stage grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-      <div id="gallery-dots" class="flex items-center justify-center gap-2 mt-6"></div>
-    </section>
 
     <!-- Venues, Google Maps Directions & Family Contact -->
     <section id="venues" class="reveal-section py-14 px-4 max-w-5xl mx-auto">
@@ -2106,21 +2089,6 @@
       toggleScrollInPlace(btn.dataset.scroll);
     });
 
-    document.getElementById('gal-prev').addEventListener('click', () => {
-      state.galleryIdx = (state.galleryIdx - 1 + GALLERY_SLIDES.length) % GALLERY_SLIDES.length;
-      renderGallery();
-    });
-    document.getElementById('gal-next').addEventListener('click', () => {
-      state.galleryIdx = (state.galleryIdx + 1) % GALLERY_SLIDES.length;
-      renderGallery();
-    });
-    document.getElementById('gallery-dots').addEventListener('click', (e) => {
-      const dot = e.target.closest('[data-gal-dot]');
-      if (!dot) return;
-      state.galleryIdx = Number(dot.dataset.galDot);
-      renderGallery();
-    });
-
     // Throttled 3D Mouse Tilt on Jharokha Portrait
     const jharokha = document.getElementById('jharokha-tilt');
     if (jharokha) {
@@ -2154,11 +2122,6 @@
       lb.classList.toggle('hidden', !open);
       lb.classList.toggle('flex', open);
     };
-    document.getElementById('gallery-grid').addEventListener('click', (e) => {
-      const card = e.target.closest('[data-open-lightbox]');
-      if (!card) return;
-      toggleLb(true, Number(card.dataset.openLightbox));
-    });
     document.getElementById('lb-prev').addEventListener('click', () => showLbSlide(state.lbIdx - 1));
     document.getElementById('lb-next').addEventListener('click', () => showLbSlide(state.lbIdx + 1));
     document.getElementById('lightbox-close').addEventListener('click', () => toggleLb(false));
@@ -2428,7 +2391,6 @@
 
     applyDetails();
     renderCeremonies();
-    renderGallery();
     renderWishes();
     updateCountdown();
     updateCloudsAndProgress();
